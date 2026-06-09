@@ -1,0 +1,36 @@
+spring:
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+      accept-single-value-as-array: true
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://10.228.88.148:31432/sfera-qa-metrics-project}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  logging:
+    level:
+      org.hibernate.SQL: debug
+      org.hibernate.type.descriptor.sql: trace
+  sql:
+    init:
+      mode: never
+clients:
+  inno:
+    base-url: https://sfera.inno.local
+    auth-path: /api/auth/login       # путь для логина
+    username: ${INNO_USERNAME:}
+    password: ${INNO_PASSWORD:}
+  slm:
+    base-url: https://sfera-t1.ru
+    auth-path: /api/auth/login
+    username: ${SLM_USERNAME:}
+    password: ${SLM_PASSWORD:}

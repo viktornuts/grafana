@@ -1,0 +1,40 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.6'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.metrics_project'
+version = '0.0.1-SNAPSHOT'
+description = 'Metrics project for Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+jar {
+    enabled = false
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	testImplementation 'org.springframework.boot:spring-boot-starter-test' // тест стартер для тестов (JUnit,AssertJ,Spring Test и др)
+    implementation "org.springframework.boot:spring-boot-starter-web" // стартер веб слоя (Spring MVX + Jackson + validation + встроенный Tomcat) + даёт RestClient то чем мы делаем http запросы
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // для работы с Postgres через сущности
+    implementation "org.apache.httpcomponents.client5:httpclient5" // низкоуровневый HTTP клиент, для настройки SSL
+
+    runtimeOnly 'org.postgresql:postgresql:42.7.4' // драйвер для работы с Postgres
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor' // Для подсказок в yml
+
+    compileOnly 'org.projectlombok:lombok:1.18.32' // генератор геттеров и сеттеров
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
